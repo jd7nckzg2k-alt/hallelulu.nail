@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Halle Lulu Nail 報價系統</title>
+    <title>HalleLulu·Nail 報價系統</title>
     <style>
         :root {
             --bg-color: #f7f7f7;
@@ -220,10 +220,11 @@
         ];
         let artData = [
             {name: "延甲", price: 100},
+            {name: "貼紙", price: 100},
             {name: "暈染", price: 80},
             {name: "手繪", price: 50},
-            {name: "貼鑽", price: 50},
-            {name: "貼紙", price: 25},
+            {name: "跳色", price: 50},
+            {name: "鏡面", price: 50},
             {name: "跳色", price: 50},
             {name: "補甲", price: 50}
         ];
@@ -377,7 +378,7 @@
 
         // 報價複製與明細
         function getBillStr() {
-            let res = `✨ HalleLulu·Nail 明細 ✨\n`;
+            let res = `✨ HalleLulu·報價明細 ✨\n`;
             if (selBase.name) res += `· ${selBase.name}: $${selBase.price}\n`;
             document.querySelectorAll('#art-list .item-row').forEach(row => {
                 let n = row.querySelector('input').value;
@@ -390,7 +391,7 @@
             let d = calc();
             if (d.discount > 0) res += `·優惠活動: -$${d.discount}\n`;
             if (d.deposit > 0) res += `·預收定金: -$${d.deposit}\n`;
-            res += `------------------\n💰 應付尾款: ${document.getElementById('final-total').innerText}`;
+            res += `------------------\n💰 款式金額: ${document.getElementById('final-total').innerText}`;
             return res;
         }
 
@@ -414,6 +415,7 @@
     </script>
 </body>
 </html>
+
 
 
 
